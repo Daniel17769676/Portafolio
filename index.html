@@ -2516,7 +2516,86 @@
                     border-left: 3px solid #5c8a5a;
                 }
 
-  
+
+        /* ===== MODAL DE VIDEO ===== */
+        /* ===== MODAL DE VIDEO ===== */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            
+            /* Fondo casi transparente con un tono verde muy suave */
+            background: rgba(20, 30, 20, 0.4); 
+            
+            /* Efecto cristal: desenfoca todo lo que hay detrás */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); 
+            
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .video-modal.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .video-modal.visible .video-modal-content {
+            transform: scale(1);
+        }
+
+        .video-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .video-close:hover {
+            background: #d98850;
+        }
+
+        /* Contenedor responsivo para el video (16:9) */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
 
 
 
@@ -2721,7 +2800,11 @@
                         <h4>Roseguridad</h4>
                         <p>Sistema de gestión y redes de seguridad.</p>
                         <div class="project-tech">Django · Python</div>
-                        <span class="project-link disabled" style="margin-top: 1rem;">⏳ Próximamente</span>
+                        
+                        <!-- Botón que abre el modal -->
+                        <button class="project-link" onclick="openVideoModal('ZQYoLImFdXA')" style="background:none; border:none; cursor:pointer; margin-top: 1rem;">
+                            ▶ Ver Demo
+                        </button>
                     </div>
 
                     <!-- Tarjeta 2 -->
@@ -3267,6 +3350,18 @@
         </div>
 
         <div class="rocket-trail" id="rocketTrail"></div>
+
+
+        <!-- ===== MODAL DE VIDEO ===== -->
+            <div id="videoModal" class="video-modal">
+                <div class="video-modal-content">
+                    <button class="video-close" onclick="closeVideoModal()">✕</button>
+                    <div class="video-container">
+                        <!-- El iframe se llena dinámicamente con JS -->
+                        <iframe id="videoIframe" src="" title="Demo del proyecto" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
 
 
 
@@ -3826,6 +3921,35 @@
 //         if (!document.hidden) seguirReloj();
 //     });
 // })();
+
+
+        // ===== LÓGICA DEL MODAL DE VIDEO =====
+        function openVideoModal(videoId) {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoIframe');
+            
+            // Construimos la URL de YouTube con autoplay
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            
+            modal.classList.add('visible');
+            document.body.style.overflow = 'hidden'; // Evita el scroll de fondo
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('videoIframe');
+            
+            modal.classList.remove('visible');
+            iframe.src = ''; // Detiene el video al cerrar
+            document.body.style.overflow = ''; // Devuelve el scroll
+        }
+
+        // Cerrar el modal si se hace clic fuera del video
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoModal();
+            }
+        });
 
 
      
