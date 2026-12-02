@@ -2710,49 +2710,91 @@
             </div>
         </div>
 
-    <!-- ===== OVERLAY: HOBBIES ===== -->
-    <div id="overlay-hobbies" class="overlay">
-        <div class="overlay-content">
-            <h1>🚴 Hobbies</h1>
-            <p class="subtitle">Lo que me ayuda a desconectar</p>
-            <div class="reading-content">
-                <p>
-                    <span class="highlight">Fuera del código también se construye disciplina.</span>
-                    Mis hobbies son el equilibrio entre el trabajo técnico y el descanso mental.
-                </p>
-                <div class="reading-grid">
-                    <div class="reading-card">
-                        <div class="number">01</div>
-                        <h4>Ciclismo</h4>
-                        <p>Rutas de montaña · Resistencia</p>
-                    </div>
-                    <div class="reading-card">
-                        <div class="number">02</div>
-                        <h4>Pesas</h4>
-                        <p>CrossFit · Fuerza · Disciplina</p>
-                    </div>
-                    <div class="reading-card">
-                        <div class="number">03</div>
-                        <h4>Series & peliculas</h4>
-                        <p>Cultura japonesa</p>
-                    </div>
+        <!-- ===== OVERLAY: HOBBIES ===== -->
+        <div id="overlay-hobbies" class="overlay">
+            <div class="overlay-content">
+                <h1>🚴 Hobbies</h1>
+                <p class="subtitle">Mi equilibrio fuera del código</p>
+                
+                <div class="reading-content">
+                    <p>
+                        <span class="highlight">Desconectar para conectar mejor.</span>
+                        Creo firmemente que el rendimiento técnico va de la mano con el bienestar personal. 
+                        Estos son los espacios que me permiten recargar energía y mantener la claridad mental.
+                    </p>
+
+                    <!-- Tarjetas con más contexto -->
+                    <div class="reading-grid" style="grid-template-columns: 1fr; gap: 1rem;">
+                        
+                        <!-- Hobby 1 -->
+                        <div class="education-item">
+                            <div class="edu-icon">🚵‍♂️</div>
+                            <div class="edu-body">
+                                <h3>Ciclismo de ruta</h3>
+                                <p class="edu-subtitle">Resistencia · Superación</p>
+                                <p style="font-size: 0.85rem; color: #5a6b56; margin-top: 0.5rem;">
+                                    La bici es mi forma de despejar la mente. Las subidas largas me enseñan que la constancia y el ritmo constante siempre te llevan a la cima, ya sea en un cerro o en un proyecto de código.
+                                </p>
+                                <span class="tag">Ruta</span>
+                                <span class="tag">Cardio</span>
+
+                                <!-- NUEVO BOTÓN -->
+                                <button class="project-link" onclick="openImageModal('ruta1.jpg')" style="background:none; border:none; cursor:pointer; display:block; margin-top: 0.8rem;">
+                                    📸 Ver mis rutas
+                                </button>
 
 
+
+                            </div>
+                        </div>
+
+                        <!-- Hobby 2 -->
+                        <div class="education-item">
+                            <div class="edu-icon">🏋️‍♂️</div>
+                            <div class="edu-body">
+                                <h3>Pesas y Gym</h3>
+                                <p class="edu-subtitle">Disciplina · Fuerza</p>
+                                <p style="font-size: 0.85rem; color: #5a6b56; margin-top: 0.5rem;">
+                                    El gimnasio es mi laboratorio de disciplina. Me enseña que los resultados no son inmediatos, sino que son el fruto de la constancia diaria y la mejora continua (tal como en la programación).
+                                </p>
+                                <span class="tag">Fuerza</span>
+                                <span class="tag">Rutina</span>
+
+                                <!-- NUEVO BOTÓN -->
+                                <button class="project-link" onclick="openImageModal('ruta1.jpg')" style="background:none; border:none; cursor:pointer; display:block; margin-top: 0.8rem;">
+                                    📸 Ver mi progreso
+                                </button>
+
+
+
+                            </div>
+                        </div>
+
+                        <!-- Hobby 3 -->
+                        <div class="education-item">
+                            <div class="edu-icon">🎬</div>
+                            <div class="edu-body">
+                                <h3>Series, Películas y Anime</h3>
+                                <p class="edu-subtitle">Cultura japonesa · Creatividad</p>
+                                <p style="font-size: 0.85rem; color: #5a6b56; margin-top: 0.5rem;">
+                                    Apasionado por las historias. El anime y el cine no solo me entretienen, sino que alimentan mi creatividad y me inspiran.
+                                </p>
+                                <span class="tag">Storytelling</span>
+                                <span class="tag">Inspiración</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <p>
+                            <span class="highlight">"Mente sana, trabajo efectivo."</span>
+                        </p>
+                    </div>
                 </div>
-                <p>
-                    Cada hobby es una <span class="highlight">herramienta de recarga</span>.
-                    Me ayudan a mantener la perspectiva y la energía.
-                </p>
-                <p>
-                    <span class="tag">Ciclismo</span>
-                    <span class="tag">CrossFit</span>
-                    <span class="tag">Anime</span>
-                    <span class="tag">Música</span>
-                </p>
+                
             </div>
-            
         </div>
-    </div>
 
     <!-- ===== OVERLAY: PROYECTOS ===== -->
     <div id="overlay-proyectos" class="overlay">
@@ -3351,6 +3393,16 @@
             </div>
 
 
+            <!-- ===== MODAL DE IMÁGENES (GALERÍA) ===== -->
+            <div id="imageModal" class="video-modal"> <!-- Reutilizamos la clase del CSS del modal -->
+                <div class="video-modal-content" style="background: transparent; box-shadow: none; text-align: center; max-width: 90%;">
+                    <button class="video-close" onclick="closeImageModal()">✕</button>
+                    <!-- Aquí se inyecta la imagen -->
+                    <img id="modalImage" src="" alt="Hobby" style="max-width: 100%; max-height: 80vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+
+
 
     <script>
         // ===== INTERACCIÓN =====
@@ -3935,6 +3987,33 @@
         document.getElementById('videoModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closeVideoModal();
+            }
+        });
+
+
+        // ===== LÓGICA DEL MODAL DE IMÁGENES =====
+        function openImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            
+            img.src = imageSrc;
+            modal.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            
+            modal.classList.remove('visible');
+            img.src = ''; 
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar si se hace clic fuera
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImageModal();
             }
         });
 
