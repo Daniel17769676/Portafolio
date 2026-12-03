@@ -2569,9 +2569,29 @@
             width: 100%;
             height: 100%;
         }
-        
 
+        /*BTN Galeria ver imagenes Ciclismo*/
 
+        .gallery-btn-svg {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1rem;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #b89523;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .gallery-btn-svg:hover {
+            color: #d98850;
+            transform: translateX(2px);
+        }
 
     </style>
 </head>
@@ -2735,18 +2755,23 @@
                                 <p style="font-size: 0.85rem; color: #5a6b56; margin-top: 0.5rem;">
                                     La bici es mi forma de despejar la mente. Las subidas largas me enseñan que la constancia y el ritmo constante siempre te llevan a la cima, ya sea en un cerro o en un proyecto de código.
                                 </p>
-                                <span class="tag">Ruta</span>
-                                <span class="tag">Cardio</span>
 
-                                <!-- NUEVO BOTÓN -->
-                                <button class="project-link" onclick="openImageModal('ruta1.jpg')" style="background:none; border:none; cursor:pointer; display:block; margin-top: 0.8rem;">
-                                    📸 Ver mis rutas
+                                <button class="gallery-btn-svg" onclick="openImageModal('ruta1.jpg')">
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                                        <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+                                    </svg>
+                                    Ver mis rutas
                                 </button>
 
-
+                                <div style="margin-top: 2rem;">
+                                    <span class="tag">Ruta</span>
+                                    <span class="tag">Cardio</span>
+                                </div>
 
                             </div>
                         </div>
+
 
                         <!-- Hobby 2 -->
                         <div class="education-item">
@@ -2757,13 +2782,19 @@
                                 <p style="font-size: 0.85rem; color: #5a6b56; margin-top: 0.5rem;">
                                     El gimnasio es mi laboratorio de disciplina. Me enseña que los resultados no son inmediatos, sino que son el fruto de la constancia diaria y la mejora continua (tal como en la programación).
                                 </p>
-                                <span class="tag">Fuerza</span>
-                                <span class="tag">Rutina</span>
 
-                                <!-- NUEVO BOTÓN -->
-                                <button class="project-link" onclick="openImageModal('ruta1.jpg')" style="background:none; border:none; cursor:pointer; display:block; margin-top: 0.8rem;">
-                                    📸 Ver mi progreso
+                                <button class="gallery-btn-svg" onclick="openImageModal('gym1.jpg')">
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                                        <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+                                    </svg>
+                                    Ver mi Progreso
                                 </button>
+
+                                <div style="margin-top: 2rem;">
+                                    <span class="tag">Fuerza</span>
+                                    <span class="tag">Rutina</span>
+                                </div>
 
 
 
