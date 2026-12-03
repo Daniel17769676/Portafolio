@@ -2756,13 +2756,13 @@
                                     La bici es mi forma de despejar la mente. Las subidas largas me enseñan que la constancia y el ritmo constante siempre te llevan a la cima, ya sea en un cerro o en un proyecto de código.
                                 </p>
 
-                                <button class="gallery-btn-svg" onclick="openImageModal('ruta1.jpg')">
-                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                        <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-                                        <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
-                                    </svg>
-                                    Ver mis rutas
-                                </button>
+<button class="gallery-btn-svg" onclick="openGalleryModal(['hobbies/ruta1.jpeg', 'hobbies/ruta2.jpeg', 'hobbies/ruta3.jpeg'])">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+        <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+    </svg>
+    Ver mis rutas
+</button>
 
                                 <div style="margin-top: 2rem;">
                                     <span class="tag">Ruta</span>
@@ -3424,15 +3424,20 @@
             </div>
 
 
-            <!-- ===== MODAL DE IMÁGENES (GALERÍA) ===== -->
-            <div id="imageModal" class="video-modal"> <!-- Reutilizamos la clase del CSS del modal -->
-                <div class="video-modal-content" style="background: transparent; box-shadow: none; text-align: center; max-width: 90%;">
-                    <button class="video-close" onclick="closeImageModal()">✕</button>
-                    <!-- Aquí se inyecta la imagen -->
-                    <img id="modalImage" src="" alt="Hobby" style="max-width: 100%; max-height: 80vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <!-- ===== MODAL DE GALERÍA ===== -->
+            <div id="galleryModal" class="video-modal" style="background: rgba(20, 30, 20, 0.6); backdrop-filter: blur(10px);">
+                <div class="video-modal-content" style="background: transparent; box-shadow: none; text-align: center; max-width: 90%; position: relative;">
+                    <button class="video-close" onclick="closeGalleryModal()">✕</button>
+                    
+                    <img id="galleryImage" src="" alt="Galería" style="max-width: 100%; max-height: 80vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: opacity 0.3s;">
+                    
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
+                        <button onclick="prevGalleryImage()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 10px 20px; border-radius: 30px; cursor: pointer;">◀ Anterior</button>
+                        <span id="galleryCounter" style="color: white; font-family: 'Inter', sans-serif; font-size: 1rem; display: flex; align-items: center;">1 / 3</span>
+                        <button onclick="nextGalleryImage()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 10px 20px; border-radius: 30px; cursor: pointer;">Siguiente ▶</button>
+                    </div>
                 </div>
             </div>
-
 
 
     <script>
@@ -4022,29 +4027,52 @@
         });
 
 
-        // ===== LÓGICA DEL MODAL DE IMÁGENES =====
-        function openImageModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const img = document.getElementById('modalImage');
+       // ===== LÓGICA DEL MODAL DE GALERÍA =====
+        let currentGalleryImages = [];
+        let currentImageIndex = 0;
+
+        function openGalleryModal(imagesArray) {
+            currentGalleryImages = imagesArray;
+            currentImageIndex = 0;
             
-            img.src = imageSrc;
-            modal.classList.add('visible');
+            updateGalleryImage();
+            document.getElementById('galleryModal').classList.add('visible');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeImageModal() {
-            const modal = document.getElementById('imageModal');
-            const img = document.getElementById('modalImage');
-            
-            modal.classList.remove('visible');
-            img.src = ''; 
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').classList.remove('visible');
             document.body.style.overflow = '';
         }
 
+        function updateGalleryImage() {
+            const imgElement = document.getElementById('galleryImage');
+            const counterElement = document.getElementById('galleryCounter');
+            
+            // Efecto de desvanecimiento
+            imgElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                imgElement.src = currentGalleryImages[currentImageIndex];
+                counterElement.textContent = `${currentImageIndex + 1} / ${currentGalleryImages.length}`;
+                imgElement.style.opacity = 1;
+            }, 150);
+        }
+
+        function nextGalleryImage() {
+            currentImageIndex = (currentImageIndex + 1) % currentGalleryImages.length;
+            updateGalleryImage();
+        }
+
+        function prevGalleryImage() {
+            currentImageIndex = (currentImageIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length;
+            updateGalleryImage();
+        }
+
         // Cerrar si se hace clic fuera
-        document.getElementById('imageModal').addEventListener('click', function(e) {
+        document.getElementById('galleryModal').addEventListener('click', function(e) {
             if (e.target === this) {
-                closeImageModal();
+                closeGalleryModal();
             }
         });
 
